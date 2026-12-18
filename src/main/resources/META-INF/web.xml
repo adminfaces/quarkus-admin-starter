@@ -145,24 +145,6 @@
         <servlet-name>FacesServlet</servlet-name>
     </filter-mapping>
 
-    <filter>
-        <filter-name>gzipResponseFilter</filter-name>
-        <filter-class>org.omnifaces.filter.GzipResponseFilter</filter-class>
-        <init-param>
-            <description>The threshold size in bytes. Must be a number between 0 and 9999. Defaults to 150.
-            </description>
-            <param-name>threshold</param-name>
-            <param-value>200</param-value>
-        </init-param>
-    </filter>
-    <filter-mapping>
-        <filter-name>gzipResponseFilter</filter-name>
-        <servlet-name>Faces Servlet</servlet-name>
-        <dispatcher>REQUEST</dispatcher>
-        <dispatcher>ERROR</dispatcher>
-    </filter-mapping>
-
-
     <servlet>
         <servlet-name>FacesServlet</servlet-name>
         <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>

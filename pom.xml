@@ -10,16 +10,14 @@
     <name>Quarkus - AdminFaces - Starter</name>
 
     <properties>
-        <quarkus.version>3.0.2.Final</quarkus.version>
-        <omnifaces-quarkus.version>4.1.3</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>3.12.4</primefaces-quarkus.version>
-        <myfaces.version>4.0.0</myfaces.version>
-        <quarkus.version>3.0.2.Final</quarkus.version>
-        <failsafe.version>3.0.0</failsafe.version>
-        <surefire.version>3.0.0</surefire.version>
+        <quarkus.version>4.0.2.1</quarkus.version>
+        <omnifaces-quarkus.version>6.5.5.9</omnifaces-quarkus.version>
+        <primefaces-quarkus.version>4.16.5</primefaces-quarkus.version>
+        <myfaces.version>4.1.4</myfaces.version>
+        <failsafe.version>3.5.5</failsafe.version>
+        <surefire.version>3.5.5</surefire.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
     </properties>
 
     <dependencyManagement>
@@ -35,6 +33,11 @@
     </dependencyManagement>
 
     <dependencies>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-junit</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.apache.myfaces.core.extensions.quarkus</groupId>
             <artifactId>myfaces-quarkus</artifactId>
@@ -89,9 +92,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
                 <configuration>
-                    <systemProperties>
+                    <systemPropertyVariables>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
-                    </systemProperties>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
             <plugin>
@@ -139,11 +142,11 @@
                                     <goal>verify</goal>
                                 </goals>
                                 <configuration>
-                                    <systemProperties>
+                                    <systemPropertyVariables>
                                         <native.image.path>
                                             ${project.build.directory}/${project.build.finalName}-runner
                                         </native.image.path>
-                                    </systemProperties>
+                                    </systemPropertyVariables>
                                 </configuration>
                             </execution>
                         </executions>

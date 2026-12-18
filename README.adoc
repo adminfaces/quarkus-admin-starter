@@ -22,8 +22,10 @@ NOTE: Only hotspot is supported.
 
 == Requirements
 
-* maven `3.6.3` or greater
-* Java 17+
+* maven `3.9.11` or greater
+* Java 21+
+
+Run `mvn clean verify` to test the login page and car validation and build the application.
 
 === Via Maven
 
